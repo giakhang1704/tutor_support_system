@@ -1,0 +1,223 @@
+﻿﻿/* ================= RESET ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* ⚡ padding/border không làm tràn */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #eef8ff;
+  min-height: 100vh;
+  overflow-x: hidden;       /* ngăn scroll ngang toàn trang */
+}
+
+/* ================= WRAPPER ================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;        /* footer luôn đáy */
+}
+
+/* ================= HEADER ================= */
+.main-header {
+  background-color: #003366;
+  color: white;
+  height: 64px;
+  display: flex;
+  align-items: center;      /* ⚡ căn giữa theo chiều dọc */
+  justify-content: space-between;
+  padding: 0 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  line-height: 1;           /* tránh text tràn */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+.header-logo { height: 60px; }
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;           /* giữ text thẳng hàng */
+  white-space: nowrap;      /* text dài không xuống dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= HEADER-RIGHT ================= */
+.header-right {
+  display: flex;
+  align-items: center;      /* ⚡ avatar, bell, text cùng hàng */
+  gap: 25px;
+  position: relative;
+}
+
+/* Chuông thông báo */
+.bell-wrapper {
+  position: relative;
+}
+.icon-bell { cursor: pointer; }
+.noti-popup {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 250px;
+  background: white;
+  color: #000;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  padding: 10px;
+  z-index: 30;
+}
+.noti-title { font-weight: 600; margin-bottom: 5px; }
+.noti-popup ul { list-style: none; padding-left: 0; }
+
+/* User Info */
+.user-info {
+  display: flex;
+  align-items: center;       /* ⚡ avatar & tên thẳng hàng */
+  gap: 10px;
+  cursor: pointer;
+}
+
+.user-info span {
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 600;
+  color: white;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; }
+
+/* User menu */
+.user-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: white;
+  color: #000;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  overflow: hidden;
+  z-index: 30;
+}
+.user-menu-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.user-menu-item:hover { background: #f0f0f0; }
+.user-menu-item.logout { color: red; }
+
+/* ================= BODY ================= */
+.app-body {
+  display: flex;
+  flex: 1;                   /* đẩy footer xuống cuối */
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  overflow: hidden;           /* tránh tràn nội dung */
+}
+
+/* ================= SIDEBAR ================= */
+.main-sidebar {
+  width: 260px;
+  background: white;
+  border-right: 1px solid #ddd;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAV ITEM */
+.nav-item {
+  padding: 12px 25px;
+  font-weight: 600;
+  color: #1e2a5e;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+}
+.nav-item:hover { background: #f0f7ff; }
+.nav-item.active {
+  background-color: #003366;
+  color: white;
+  border-left-color: #fca503;
+}
+.nav-divider { border: none; border-top: 1px solid #eee; margin: 5px 0; }
+
+/* ================= PAGE CONTENT ================= */
+.page-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #eef8ff;
+  overflow-y: auto;           /* cuộn dọc */
+  overflow-x: hidden;         /* ẩn cuộn ngang */
+  word-wrap: break-word;
+}
+
+.page-content * {
+  max-width: 100%;            /* không tràn ra ngoài */
+  word-break: break-word;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  margin-top: auto;           /* luôn ép footer xuống đáy */
+}
+
+/* ================= SCROLLBAR ================= */
+.page-content::-webkit-scrollbar { width: 7px; }
+.page-content::-webkit-scrollbar-thumb { background: #003366; border-radius: 6px; }
+/* Định dạng chung cho menu */
+.user-menu {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Thêm bóng nhẹ cho menu */
+}
+
+/* Định dạng nút menu */
+.user-menu-item {
+  background: none;
+  color: #007BFF; /* Màu chữ xanh */
+  font-size: 15px; /* Tăng kích thước chữ một chút */
+  padding: 8px 12px;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  margin: 5px 0;
+  border-radius: 4px;
+  transition: all 0.3s ease; /* Hiệu ứng mượt mà */
+}
+
+/* Định dạng cho nút đăng xuất */
+.user-menu-item-danger {
+  color: #DC3545; /* Màu chữ đỏ */
+}
+
+/* Hiệu ứng hover */
+.user-menu-item:hover {
+  background-color: #f1f1f1; /* Màu nền sáng khi hover */
+  transform: translateX(2px); /* Hiệu ứng dịch chuyển nhẹ khi hover */
+}
+
+.user-menu-item-danger:hover {
+  background-color: #f8d7da;
+  transform: translateX(2px); /* Cũng thêm hiệu ứng dịch chuyển cho nút đăng xuất */
+}
